@@ -6,7 +6,7 @@
         "@devbookhq/splitter": "^1.4.2",
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
-        "@iobroker/gui-components": "^10.4.6",
+        "@iobroker/gui-components": "^10.4.10",
         "@mui/icons-material": "^9.5.0",
         "@mui/material": "^9.5.0",
         "@vitejs/plugin-react": "^6.3.0",
