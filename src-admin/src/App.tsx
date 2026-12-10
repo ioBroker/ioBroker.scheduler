@@ -468,7 +468,8 @@ export default class App extends GenericApp<GenericAppProps, AppState> {
         this.state = {
             ...this.state,
             isDrawOpen: storedDrawOpen === null ? true : JSON.parse(storedDrawOpen),
-            activeProfile: window.localStorage.getItem('iobroker.scheduler.activeProfile') || '',
+            activeProfile:
+                this.getProfileFromRoute() || window.localStorage.getItem('iobroker.scheduler.activeProfile') || '',
             isExpert: true,
             leftOpen: 0,
             devicesCache: {},
@@ -481,6 +482,22 @@ export default class App extends GenericApp<GenericAppProps, AppState> {
             showHelp: false,
             helpSeen: window.localStorage.getItem(HELP_SEEN_KEY) === 'true',
         };
+    }
+
+    /**
+     * The profile that admin's route names: `#tab-instances/config/system.adapter.scheduler.0/<profile ID>`, the link of
+     * a usage of the message `getStateUsages`. The settings run in an iframe of admin, so the route is in the parent.
+     */
+    private getProfileFromRoute(): string {
+        try {
+            const parts = window.parent.location.hash.replace(/^#/, '').split('/').map(decodeURIComponent);
+            if (parts[1] === 'config' && parts[2] === `system.adapter.scheduler.${this.instance}` && parts[3]) {
+                return parts[3];
+            }
+        } catch {
+            // the parent is on another origin, or the route is broken
+        }
+        return '';
     }
 
     componentDidMount(): void {

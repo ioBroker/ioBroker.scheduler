@@ -7,6 +7,7 @@
 export const COMMANDS: { command: string; write: boolean }[] = [
     { command: 'help', write: false },
     { command: 'setProfile', write: true },
+    { command: 'getStateUsages', write: false },
 ];
 
 export const HELP = `ioBroker.scheduler: week schedules ("profiles") that write a value into states at fixed times of the day, e.g.
@@ -34,6 +35,11 @@ Commands (sendTo scheduler.0):
   Writes the instance object with the rights of the user of the message; the instance restarts and writes the
   values of the current interval: {result: true} or {error}, e.g. "Profile <id> not found", "Invalid intervals
   for profile <title>", "Invalid days of the week for profile <title>".
+- getStateUsages {ids?, lang?}: which states the profiles use (admin asks it for its object browser): {version: 1,
+  usages: [{id, access, where, objectId, link, active?}]}. access: write = a data point of a profile or the
+  _active state, read = the activation state or the holiday state, read + trigger = a state of a value list.
+  where: folders, profile, place in the language lang. active: false while the profile is switched off.
+  ids: only these state IDs.
 
 States (scheduler.0.*), the path of folders and title of the profile (dots and forbidden characters become _),
 e.g. scheduler.0.Heating.Living room:
