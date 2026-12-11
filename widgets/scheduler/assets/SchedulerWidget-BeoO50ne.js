@@ -1,5 +1,5 @@
-import { A as e, _ as t, a as n, ct as r, dt as i, ft as a, lt as o, m as s, o as c, pt as l, s as u, st as d, ut as f } from "./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__loadShare__shared-D9z2PFkA.js";
-import { t as p } from "./createSvgIcon-BdLYe-SR.js";
+import { A as e, _ as t, a as n, ct as r, dt as i, ft as a, lt as o, m as s, o as c, pt as l, s as u, st as d, ut as f } from "./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__loadShare__shared-YheFLEF6.js";
+import { t as p } from "./createSvgIcon-DsFvqTqR.js";
 var m = p([c(`path`, { d: `M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2M12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8` }, `0`), c(`path`, { d: `M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z` }, `1`)], `Schedule`);
 window.i18nTranslations || (window.i18nTranslations = {}), window.sysLang || (window.sysLang = `en`);
 var h = class e2 {
@@ -216,9 +216,7 @@ var D = class extends t {
     if (n2 || (n2 = this.state.intervalsWidth), n2 >= 720) return t3 === 0.5 || t3 === 0.25 ? 24 : e3.getMaxByRange(t3);
     switch (t3) {
       case 0.25:
-        return 6;
       case 0.5:
-        return 6;
       case 1:
         return 6;
       case 2:

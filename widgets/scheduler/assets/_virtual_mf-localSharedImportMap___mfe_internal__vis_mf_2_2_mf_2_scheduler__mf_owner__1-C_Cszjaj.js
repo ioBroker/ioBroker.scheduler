@@ -1,5 +1,5 @@
-import "./dist-B4My1YVh.js";
-import { t as e } from "./vite-preload-helper-DclECHGd.js";
+import "./dist-D3GpKk4T.js";
+import { t as e } from "./vite-preload-helper-DUTjbZNf.js";
 let a, i;
 let __tla = (async () => {
   let t, n, r;
@@ -53,39 +53,39 @@ let __tla = (async () => {
     }
   };
   r = {
-    react: async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__prebuild__react__prebuild__-1xMCno8k.js").then(async (m) => {
+    react: async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__prebuild__react__prebuild__-B3skZJRD.js").then(async (m) => {
       await m.__tla;
       return m;
     }), [], import.meta.url),
-    "react/jsx-dev-runtime": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__prebuild__react_mf_1_jsx_mf_2_dev_mf_2_runtime__prebuild__-h2ezph5B.js").then(async (m) => {
+    "react/jsx-dev-runtime": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__prebuild__react_mf_1_jsx_mf_2_dev_mf_2_runtime__prebuild__-CE0hONDm.js").then(async (m) => {
       await m.__tla;
       return m;
     }), [], import.meta.url),
-    "react/jsx-runtime": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__-C28puaFD.js").then(async (m) => {
+    "react/jsx-runtime": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__-CfH_gZot.js").then(async (m) => {
       await m.__tla;
       return m;
     }), [], import.meta.url),
-    "react-dom": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__prebuild__react_mf_2_dom__prebuild__-VNyph6pn.js").then(async (m) => {
+    "react-dom": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__prebuild__react_mf_2_dom__prebuild__-XflStEl_.js").then(async (m) => {
       await m.__tla;
       return m;
     }), [], import.meta.url),
-    "react-dom/client": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__prebuild__react_mf_2_dom_mf_1_client__prebuild__-c8HVDNK5.js").then(async (m) => {
+    "react-dom/client": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__prebuild__react_mf_2_dom_mf_1_client__prebuild__-MXyU2zmy.js").then(async (m) => {
       await m.__tla;
       return m;
     }), [], import.meta.url),
-    "@emotion/react": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__prebuild___mf_0_emotion_mf_1_react__prebuild__-Bqj9QwcQ.js").then(async (m) => {
+    "@emotion/react": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__prebuild___mf_0_emotion_mf_1_react__prebuild__-E_jsJAs1.js").then(async (m) => {
       await m.__tla;
       return m;
     }), [], import.meta.url),
-    "@mui/private-theming": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__prebuild___mf_0_mui_mf_1_private_mf_2_theming__prebuild__-DyTqhdtk.js").then(async (m) => {
+    "@mui/private-theming": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__prebuild___mf_0_mui_mf_1_private_mf_2_theming__prebuild__-CEWbPL6k.js").then(async (m) => {
       await m.__tla;
       return m;
     }), [], import.meta.url),
-    "@mui/system": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__prebuild___mf_0_mui_mf_1_system__prebuild__-BSpVoqeM.js").then(async (m) => {
+    "@mui/system": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__prebuild___mf_0_mui_mf_1_system__prebuild__-Dkjch3rr.js").then(async (m) => {
       await m.__tla;
       return m;
     }), [], import.meta.url),
-    "@mui/material": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__prebuild___mf_0_mui_mf_1_material__prebuild__-DQc4F7D4.js").then(async (m) => {
+    "@mui/material": async () => await e(() => import("./_virtual_mf___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__prebuild___mf_0_mui_mf_1_material__prebuild__-DWzjNf9e.js").then(async (m) => {
       await m.__tla;
       return m;
     }), [], import.meta.url)
@@ -344,7 +344,7 @@ let __tla = (async () => {
     },
     "@mui/private-theming": {
       name: `@mui/private-theming`,
-      version: `9.5.0`,
+      version: `9.6.0`,
       scope: [
         `default`
       ],
@@ -380,7 +380,7 @@ let __tla = (async () => {
     },
     "@mui/system": {
       name: `@mui/system`,
-      version: `9.5.0`,
+      version: `9.6.0`,
       scope: [
         `default`
       ],
@@ -416,7 +416,7 @@ let __tla = (async () => {
     },
     "@mui/material": {
       name: `@mui/material`,
-      version: `9.5.0`,
+      version: `9.6.0`,
       scope: [
         `default`
       ],

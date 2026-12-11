@@ -96,7 +96,7 @@ states, value lists and the holiday state) and shows it in the object browser.
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 2.3.1 (2026-12-11)
 * (@GermanBluefox) Added: admin shows which profiles use a state (message `getStateUsages`); its link opens the profile in the settings
 
 ### 2.3.0 (2026-11-19)
@@ -118,9 +118,6 @@ states, value lists and the holiday state) and shows it in the object browser.
 
 ### 2.1.0 (2026-11-08)
 * (@GermanBluefox) Added the web component `iob-scheduler-profile` for Aura and other hosts (`common.webComponents`); it saves its changes through the new message `setProfile`
-
-### 2.0.3 (2026-11-02)
-* (@GermanBluefox) Corrected the widget: changes in one widget were overwritten by other widgets of the same instance
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

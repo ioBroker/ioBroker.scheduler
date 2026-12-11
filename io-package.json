@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "scheduler",
-    "version": "2.3.0",
+    "version": "2.3.1",
     "news": {
+      "2.3.1": {
+        "en": "Added: admin shows which profiles use a state (message `getStateUsages`); its link opens the profile in the settings",
+        "de": "Hinzugefügt: Admin zeigt Profile mit Status an (`getStateUsages`); der Link öffnet das Profil in den Einstellungen",
+        "ru": "Добавлено: администратор показывает, какие профили используют состояние (сообщение `getStateUsages`); его ссылка открывает профиль в настройках",
+        "pt": "Adicionado: admin mostra quais perfis usam um estado; seu link abre o perfil nas configurações",
+        "nl": "Toegevoegd: admin laat zien welke profielen een status gebruiken (bericht `GetStateUsAges`); de link opent het profiel in de instellingen",
+        "fr": "Ajouté : admin indique quels profils utilisent un état (message « GetStateUsages ») ; son lien ouvre le profil dans les paramètres",
+        "it": "Aggiunto: admin mostra i profili con uno stato (getStateUsages`); il link apre il profilo nelle impostazioni",
+        "es": "Añadido: el administrador muestra qué perfiles usan un estado (mensaje `GetStateUsages`); su enlace abre el perfil en la configuración",
+        "pl": "Dodano: admin pokazuje, które profile używają stanu (komunikat `GetStateUsages`); jego link otwiera profil w ustawieniach",
+        "uk": "Додано: адміністратор показує, які профілі використовують стан (повідомлення `getStateUsages`); його посилання відкриває профіль в налаштуваннях",
+        "zh-cn": "新增：管理员显示哪些配置文件使用状态（消息 `getStateUsages`）；其链接在设置中打开配置文件"
+      },
       "2.3.0": {
         "en": "Added the message \"help\": a description of the profiles and of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`\nAdded the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`",
         "de": "Nachricht „help“ hinzugefügt: Beschreibung der Profile und aller Nachrichten für KI-Agenten (z. B. pi-agent) und `common.supportedMessages.Help`\nDie Kurzform der Webkomponenten-Manifeste (Tag, Name, Symbol, Größe) wurde zu `common.WebComponents` hinzugefügt, sodass Hosts wie Aura die Komponenten vor der Adapterinstallation auflisten können; der Build schreibt es mit `iob-web-components sync-io-package`",
@@ -80,19 +93,6 @@
         "pl": "Naprawiono: profile nie mogły zostać wybrane, jeśli pierwszym elementem na liście był folder (np. po usunięciu profili)",
         "uk": "Виправлено: профілі не можна було вибрати, якщо першим елементом у списку була папка (наприклад, після видалення профілів)",
         "zh-cn": "修复：如果列表中的第一个元素是文件夹（例如删除配置文件后），则无法选择配置文件"
-      },
-      "2.0.1": {
-        "en": "Packages were updated",
-        "de": "Pakete wurden aktualisiert",
-        "ru": "Пакеты обновлены",
-        "pt": "Pacotes atualizados",
-        "nl": "De pakketten zijn bijgewerkt",
-        "fr": "Les packs ont été mis à jour",
-        "it": "Pacchetti aggiornati",
-        "es": "Se actualizó el paquete",
-        "pl": "Pakiety zostały zaktualizowane",
-        "uk": "Пакети оновлені",
-        "zh-cn": "软件包已更新"
       }
     },
     "titleLang": {

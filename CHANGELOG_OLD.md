@@ -1,4 +1,7 @@
 # Older changes
+## 2.0.3 (2026-11-02)
+* (@GermanBluefox) Corrected the widget: changes in one widget were overwritten by other widgets of the same instance
+
 ## 2.0.2 (2026-10-18)
 * (@GermanBluefox) Fixed: profiles could not be selected if the first element in the list was a folder (e.g. after deleting profiles)
 

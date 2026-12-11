@@ -1,6 +1,6 @@
-import { t as e } from "./assets/dist-B4My1YVh.js";
-import { t } from "./assets/helpers-PTLizuYm.js";
-import { t as n } from "./assets/vite-preload-helper-DclECHGd.js";
+import { t as e } from "./assets/dist-D3GpKk4T.js";
+import { t } from "./assets/helpers-B2Cv_iYX.js";
+import { t as n } from "./assets/vite-preload-helper-DUTjbZNf.js";
 let te, R;
 let __tla = (async () => {
   var _a, _b;
@@ -27,7 +27,7 @@ let __tla = (async () => {
   var c = {
     "./SchedulerWidget": async () => {
       await s(`./SchedulerWidget`), await Promise.all([]);
-      let e2 = await o(`./SchedulerWidget`, () => n(() => import("./assets/SchedulerWidget-CErA5i01.js").then(async (m2) => {
+      let e2 = await o(`./SchedulerWidget`, () => n(() => import("./assets/SchedulerWidget-BeoO50ne.js").then(async (m2) => {
         await m2.__tla;
         return m2;
       }), [], import.meta.url)), t2 = e2 && e2.__mf_remote_dependency_pending;
@@ -60,7 +60,7 @@ let __tla = (async () => {
     reload() {
     }
   });
-  var l = `__mf_init__virtual:mf:__mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__188434573433139__mf_v__runtimeInit__mf_v__.js__`, u = globalThis[l];
+  var l = `__mf_init__virtual:mf:__mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__239648305913839__mf_v__runtimeInit__mf_v__.js__`, u = globalThis[l];
   if (!u) {
     let e2, t2, n2 = new Promise((n3, r2) => {
       e2 = n3, t2 = r2;
@@ -187,7 +187,7 @@ let __tla = (async () => {
     };
   };
   async function N() {
-    return x || (x = C(() => n(() => import("./assets/_virtual_mf-localSharedImportMap___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__1-CP1i8pmX.js").then(async (m2) => {
+    return x || (x = C(() => n(() => import("./assets/_virtual_mf-localSharedImportMap___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__1-C_Cszjaj.js").then(async (m2) => {
       await m2.__tla;
       return m2;
     }), [], import.meta.url)).catch((e2) => {
@@ -918,10 +918,10 @@ let __tla = (async () => {
   if (typeof document !== "undefined" && document.head) {
     try {
       for (const __mfWarmupPath of [
-        "assets/_virtual_mf-localSharedImportMap___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__1-CP1i8pmX.js",
-        "assets/dist-B4My1YVh.js",
-        "assets/vite-preload-helper-DclECHGd.js",
-        "assets/utils-BesU7hIa.js"
+        "assets/_virtual_mf-localSharedImportMap___mfe_internal__vis_mf_2_2_mf_2_scheduler__mf_owner__1-C_Cszjaj.js",
+        "assets/dist-D3GpKk4T.js",
+        "assets/vite-preload-helper-DUTjbZNf.js",
+        "assets/utils-BFEfIF9H.js"
       ]) {
         const __mfWarmupLink = document.createElement("link");
         __mfWarmupLink.rel = "modulepreload";

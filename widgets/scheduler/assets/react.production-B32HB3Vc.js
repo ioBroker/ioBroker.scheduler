@@ -1,4 +1,4 @@
-import { t as e } from "./rolldown-runtime-XKyaHtl9.js";
+import { t as e } from "./rolldown-runtime-BLXQ4ufn.js";
 var t = e(((e2) => {
   var t2 = /* @__PURE__ */ Symbol.for(`react.transitional.element`), n = /* @__PURE__ */ Symbol.for(`react.portal`), r = /* @__PURE__ */ Symbol.for(`react.fragment`), i = /* @__PURE__ */ Symbol.for(`react.strict_mode`), a = /* @__PURE__ */ Symbol.for(`react.profiler`), o = /* @__PURE__ */ Symbol.for(`react.consumer`), s = /* @__PURE__ */ Symbol.for(`react.context`), c = /* @__PURE__ */ Symbol.for(`react.forward_ref`), l = /* @__PURE__ */ Symbol.for(`react.suspense`), u = /* @__PURE__ */ Symbol.for(`react.memo`), d = /* @__PURE__ */ Symbol.for(`react.lazy`), f = /* @__PURE__ */ Symbol.for(`react.activity`), p = /* @__PURE__ */ Symbol.for(`react.view_transition`), m = Symbol.iterator;
   function h(e3) {
@@ -114,12 +114,12 @@ var t = e(((e2) => {
   }
   function I(e3) {
     if (e3._status === -1) {
-      var t3 = e3._result, n2 = t3();
-      n2.then(function(t4) {
-        (e3._status === 0 || e3._status === -1) && (e3._status = 1, e3._result = t4, n2.status === void 0 && (n2.status = `fulfilled`, n2.value = t4));
-      }, function(t4) {
-        (e3._status === 0 || e3._status === -1) && (e3._status = 2, e3._result = t4, n2.status === void 0 && (n2.status = `rejected`, n2.reason = t4));
-      }), e3._status === -1 && (e3._status = 0, e3._result = n2);
+      var t3 = (0, e3._result)();
+      t3.then(function(n2) {
+        (e3._status === 0 || e3._status === -1) && (e3._status = 1, e3._result = n2, t3.status === void 0 && (t3.status = `fulfilled`, t3.value = n2));
+      }, function(n2) {
+        (e3._status === 0 || e3._status === -1) && (e3._status = 2, e3._result = n2, t3.status === void 0 && (t3.status = `rejected`, t3.reason = n2));
+      }), e3._status === -1 && (e3._status = 0, e3._result = t3);
     }
     if (e3._status === 1) return e3._result.default;
     throw e3._result;
