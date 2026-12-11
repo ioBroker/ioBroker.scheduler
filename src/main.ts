@@ -1,11 +1,16 @@
 import { Adapter, type AdapterOptions } from '@iobroker/adapter-core'; // Get common adapter utils
 
-import type { ActiveDevice, ProfileValue, ProfileValueType, SchedulerProfile } from './types';
+import type { ActiveDevice, ProfileValue, ProfileValueType } from './types';
 import { COMMANDS, HELP } from './lib/help';
+import {
+    applyActive,
+    filterStateUsages,
+    getProfileStateId,
+    StateUsageCache,
+    type StateUsagesAnswer,
+} from './lib/stateUsages';
 
 const adapterName: string = (require('../package.json') as { name: string }).name.split('.').pop()!;
-
-const FORBIDDEN_CHARS = /[^._\-/ :!#$%&()+=@^{}|~\p{Ll}\p{Lu}\p{Nd}]+/gu;
 
 /** Message `setProfile`: what a client may change of one profile */
 interface ProfileChange {
@@ -32,6 +37,9 @@ class SchedulerAdapter extends Adapter {
     /** Changes of profiles are written one after another, each on the result of the previous one */
     private profileWrites: Promise<void> = Promise.resolve();
 
+    /** The states the profiles use, for `getStateUsages`; built from the configuration once per language */
+    private readonly usageCache = new StateUsageCache();
+
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({ ...options, name: adapterName });
 
@@ -46,11 +54,22 @@ class SchedulerAdapter extends Adapter {
      * `setProfile`: changes the intervals, the days of the week and the holiday flag of one profile - what the web
      * component `<iob-scheduler-profile>` edits. A web component may not write objects, so it asks the adapter.
      * `help`: the description of the messages for AI agents and scripts.
+     * `getStateUsages`: which states the profiles use, for admin.
      */
     private onMessage(msg: ioBroker.Message): void {
         if (msg?.command === 'help') {
             if (msg.callback) {
                 this.sendTo(msg.from, msg.command, { help: HELP, commands: COMMANDS }, msg.callback);
+            }
+            return;
+        }
+        if (msg?.command === 'getStateUsages') {
+            // admin asks where the profiles use states (common.supportedMessages.stateUsages): without ids for all
+            // of them whenever its object browser opens, so the list comes from a cache
+            if (msg.callback) {
+                void this.getStateUsages(msg.message).then(answer =>
+                    this.sendTo(msg.from, msg.command, answer, msg.callback),
+                );
             }
             return;
         }
@@ -72,6 +91,51 @@ class SchedulerAdapter extends Adapter {
                     answer({ error });
                 },
             );
+    }
+
+    /**
+     * Which states the profiles use: their data points, activation states, value lists and the holiday state. The
+     * list comes from the cache, which is built from the configuration; only the activation states of the found
+     * usages are read, to tell which profiles are switched off.
+     *
+     * @param message `{ids?, lang?}`: only the usages of these IDs, the texts in this language
+     */
+    private async getStateUsages(message: unknown): Promise<StateUsagesAnswer> {
+        const request = (message && typeof message === 'object' ? message : {}) as { ids?: unknown; lang?: unknown };
+        const lang = typeof request.lang === 'string' && request.lang ? (request.lang as ioBroker.Languages) : 'en';
+        const ids = Array.isArray(request.ids)
+            ? (request.ids as unknown[]).filter((id): id is string => typeof id === 'string' && !!id)
+            : undefined;
+        try {
+            const usages = filterStateUsages(
+                this.usageCache.get({
+                    profiles: this.config.profiles,
+                    holidayId: this.config.holidayId,
+                    namespace: this.namespace,
+                    lang,
+                }),
+                ids,
+            );
+            const switchIds = [...new Set(usages.map(item => item.switchId).filter((id): id is string => !!id))];
+            let switches: Record<string, ioBroker.StateValue> | undefined;
+            if (switchIds.length) {
+                try {
+                    const states = await this.getForeignStatesAsync(switchIds);
+                    switches = {};
+                    for (const id of switchIds) {
+                        switches[id] = states[id]?.val ?? null;
+                    }
+                } catch (e) {
+                    // without the switches the answer has no `active`
+                    this.log.debug(`getStateUsages: cannot read the activation states: ${e as Error}`);
+                }
+            }
+            return { version: 1, usages: applyActive(usages, switches) };
+        } catch (e) {
+            const error = e instanceof Error ? e.message : String(e);
+            this.log.warn(`Cannot collect the state usages: ${error}`);
+            return { version: 1, usages: [], error };
+        }
     }
 
     /**
@@ -427,23 +491,6 @@ class SchedulerAdapter extends Adapter {
         }, time.getTime() - Date.now());
     }
 
-    private getStateId(profile: SchedulerProfile, profiles: SchedulerProfile[], _list?: string[]): string | null {
-        _list = _list || [];
-        _list.unshift(profile.title.replace(FORBIDDEN_CHARS, '_').replace(/\./g, '_'));
-
-        if (profile.parent) {
-            // find parent profile
-            const parentProfile = profiles.find(item => item.id === profile.parent);
-            if (parentProfile) {
-                return this.getStateId(parentProfile, profiles, _list);
-            }
-            this.log.error(`Cannot find parent ${profile.parent}`);
-            return null;
-        }
-
-        return `${this.namespace}.${_list.join('.')}`;
-    }
-
     private async createActiveState(id: string): Promise<void> {
         const obj = await this.getForeignObjectAsync(id);
         if (!obj) {
@@ -468,7 +515,7 @@ class SchedulerAdapter extends Adapter {
         // collect all devices
         for (const profile of profiles) {
             if (profile?.type === 'profile') {
-                const stateId = this.getStateId(profile, profiles);
+                const stateId = getProfileStateId(profile, profiles, this.namespace);
 
                 if (profile.data.state === true) {
                     profile.data.state = stateId;
@@ -479,7 +526,9 @@ class SchedulerAdapter extends Adapter {
                     await this.createActiveState(profile.data.activeState);
                 } else {
                     profile.data.activeState = null;
-                    this.log.error(`Cannot build the "active" state ID for the profile "${profile.title}"`);
+                    this.log.error(
+                        `Cannot build the "active" state ID for the profile "${profile.title}": a parent folder does not exist`,
+                    );
                 }
 
                 for (const member of profile.data.members) {
