@@ -96,7 +96,7 @@ states, value lists and the holiday state) and shows it in the object browser.
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 2.3.2 (2026-12-29)
 * (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
 
 ### 2.3.1 (2026-12-11)
@@ -118,9 +118,6 @@ states, value lists and the holiday state) and shows it in the object browser.
 
 ### 2.1.1 (2026-11-09)
 * (@GermanBluefox) Web component: the holiday button shows its whole name, and decimal values follow the number format of the system
-
-### 2.1.0 (2026-11-08)
-* (@GermanBluefox) Added the web component `iob-scheduler-profile` for Aura and other hosts (`common.webComponents`); it saves its changes through the new message `setProfile`
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

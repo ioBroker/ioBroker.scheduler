@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "scheduler",
-    "version": "2.3.1",
+    "version": "2.3.2",
     "news": {
+      "2.3.2": {
+        "en": "Sentry no longer sends a session on every page load of the settings, only errors are reported",
+        "de": "Sentry sendet nicht mehr bei jedem Laden der Einstellungen eine Sitzung, es werden nur noch Fehler gemeldet",
+        "ru": "Sentry больше не отправляет сессию при каждой загрузке страницы настроек, сообщается только об ошибках",
+        "pt": "O Sentry já não envia uma sessão a cada carregamento da página de configurações, apenas os erros são comunicados",
+        "nl": "Sentry stuurt niet meer bij elke keer laden van de instellingen een sessie, alleen fouten worden gemeld",
+        "fr": "Sentry n'envoie plus de session à chaque chargement de la page des paramètres, seules les erreurs sont signalées",
+        "it": "Sentry non invia più una sessione a ogni caricamento della pagina delle impostazioni, vengono segnalati solo gli errori",
+        "es": "Sentry ya no envía una sesión en cada carga de la página de configuración, solo se notifican los errores",
+        "pl": "Sentry nie wysyła już sesji przy każdym wczytaniu strony ustawień, zgłaszane są tylko błędy",
+        "uk": "Sentry більше не надсилає сесію під час кожного завантаження сторінки налаштувань, повідомляється лише про помилки",
+        "zh-cn": "Sentry 不再在每次加载设置页面时发送会话，仅报告错误"
+      },
       "2.3.1": {
         "en": "Added: admin shows which profiles use a state (message `getStateUsages`); its link opens the profile in the settings",
         "de": "Hinzugefügt: Admin zeigt Profile mit Status an (`getStateUsages`); der Link öffnet das Profil in den Einstellungen",
@@ -80,19 +93,6 @@
         "pl": "Poprawiono widżet: zmiany w jednym widżecie zostały zastąpione przez inne widżety tego samego wystąpienia",
         "uk": "Виправлено віджет: зміни в одному віджеті були перезаписані іншими віджетами того ж екземпляра",
         "zh-cn": "更正了控件：一个小部件中的更改被同一实例的其他小部件覆盖"
-      },
-      "2.0.2": {
-        "en": "Fixed: profiles could not be selected if the first element in the list was a folder (e.g. after deleting profiles)",
-        "de": "Behoben: Profile konnten nicht ausgewählt werden, wenn der erste Ordner war (z. B. nach dem Löschen von Profilen)",
-        "ru": "Исправлено: профили не могли быть выбраны, если первым элементом в списке была папка (например, после удаления профилей)",
-        "pt": "Corrigido: não era possível selecionar perfis se o primeiro elemento da lista fosse uma pasta (p. ex.)",
-        "nl": "Opgelost: profielen konden niet worden geselecteerd als het eerste element in de lijst een map was (bijvoorbeeld na het verwijderen van profielen)",
-        "fr": "Corrigé : aucun profil ne pouvait être sélectionné si le premier élément de la liste était un dossier (par ex.)",
-        "it": "Risolto: i profili non erano selezionabili se il primo elemento era una cartella (ad es.",
-        "es": "Corregido: no se podían seleccionar perfiles si el primer elemento de la lista era una carpeta (p. ej., tras borrar perfiles)",
-        "pl": "Naprawiono: profile nie mogły zostać wybrane, jeśli pierwszym elementem na liście był folder (np. po usunięciu profili)",
-        "uk": "Виправлено: профілі не можна було вибрати, якщо першим елементом у списку була папка (наприклад, після видалення профілів)",
-        "zh-cn": "修复：如果列表中的第一个元素是文件夹（例如删除配置文件后），则无法选择配置文件"
       }
     },
     "titleLang": {

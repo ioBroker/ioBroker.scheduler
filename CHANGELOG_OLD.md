@@ -1,4 +1,7 @@
 # Older changes
+## 2.1.0 (2026-11-08)
+* (@GermanBluefox) Added the web component `iob-scheduler-profile` for Aura and other hosts (`common.webComponents`); it saves its changes through the new message `setProfile`
+
 ## 2.0.3 (2026-11-02)
 * (@GermanBluefox) Corrected the widget: changes in one widget were overwritten by other widgets of the same instance
 
